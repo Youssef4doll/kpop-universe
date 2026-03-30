@@ -1,0 +1,146 @@
+/* src/styles/EventTicket.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap");
+
+/* K-Pop Universe Themed Variables */
+:root {
+  --ticket-paper-color: #fdfcff;
+  --ticket-ink-color: #2c5d87;
+  --ticket-accent-color: #ff85c1; /* K-Pop Pink */
+}
+
+/* Main wrapper for positioning */
+.ticket-container {
+  position: relative;
+}
+
+.event-ticket-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 0px;
+  /* Using drop-shadow for more realistic depth */
+  filter: drop-shadow(0 25px 45px rgba(44, 93, 135, 0.25))
+    drop-shadow(0 4px 10px rgba(44, 93, 135, 0.1));
+  transition: gap 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.event-ticket-wrapper:hover {
+  gap: 24px;
+}
+
+/* --- NEW: Shimmer/Shine Effect on Hover --- */
+.ticket-main::after, .ticket-stub::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+}
+
+.event-ticket-wrapper:hover .ticket-main::after,
+.event-ticket-wrapper:hover .ticket-stub::after {
+    left: 150%;
+}
+/* --- End of New Effect --- */
+
+.ticket-main {
+  position: relative;
+  overflow: hidden; /* Needed for the shine effect */
+  width: 380px;
+  height: 270px;
+  background: var(--ticket-paper-color);
+  padding: 32px;
+  border-radius: 24px 36px 36px 24px;
+}
+
+.ticket-content {
+  position: relative;
+  z-index: 2; /* Content must be above the shine effect */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9ab4cd;
+}
+.serial { color: var(--ticket-accent-color); }
+
+.title {
+  font-family: "Cinzel", serif;
+  color: var(--ticket-ink-color);
+  font-size: 2.8rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 16px 0 8px;
+}
+.subtitle {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: #5c87ab;
+}
+
+.ticket-footer {
+  font-family: "Manrope", sans-serif;
+  display: flex;
+  gap: 40px;
+  border-top: 1px solid rgba(44, 93, 135, 0.1);
+  padding-top: 16px;
+}
+.info-block { display: flex; flex-direction: column; gap: 4px; }
+.info-block .label { font-size: 0.65rem; color: #9ab4cd; text-transform: uppercase; letter-spacing: 1px; }
+.info-block .value { font-size: 0.9rem; font-weight: 700; color: var(--ticket-ink-color); }
+
+.perforation-line {
+  position: absolute; right: -2px; top: 40px; bottom: 40px; width: 4px;
+  background-image: linear-gradient( to bottom, transparent 50%, rgba(44, 93, 135, 0.1) 50% );
+  background-size: 100% 12px; transition: opacity 0.3s ease; z-index: 5;
+}
+.event-ticket-wrapper:hover .perforation-line { opacity: 0; }
+
+.ticket-stub {
+  position: relative; width: 140px; height: 270px;
+  background: var(--ticket-paper-color);
+  overflow: hidden; /* Needed for shine effect */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px; padding: 32px 0; border-radius: 36px 24px 24px 36px;
+}
+
+/* Position foil, barcode, and text above the shine effect */
+.foil-seal, .barcode, .stub-text { position: relative; z-index: 2; }
+
+.foil-seal {
+  min-width: 48px; min-height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, #a7bce1, #ffffff 40%, #5b87b1 60%, #a7bce1);
+  background-size: 200% 200%;
+  animation: shimmer 3s infinite linear;
+  box-shadow: 0 4px 10px rgba(44, 93, 135, 0.2);
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.barcode {
+  width: 40px; height: 90px;
+  background: repeating-linear-gradient(90deg, var(--ticket-ink-color), var(--ticket-ink-color) 2px, transparent 2px, transparent 4px, var(--ticket-ink-color) 4px, var(--ticket-ink-color) 5px, transparent 5px, transparent 8px);
+  opacity: 0.7;
+}
+
+.stub-text {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+  writing-mode: vertical-rl; transform: rotate(180deg); color: var(--ticket-accent-color);
+}

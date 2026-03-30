@@ -1,0 +1,228 @@
+/* --- K-POP UNIVERSE - UNIFIED GLOBAL STYLES --- */
+
+/* --- Tailwind & Fonts --- */
+/* THE FIX: Replaced Inter/Lalezar with Poppins for headings and kept Inter for body */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* THE FIX: These custom fonts are no longer needed, we are using Google Fonts. I'll comment them out. */
+/* 
+@font-face {
+  font-family: 'PP Neue Corp Wide';
+  src: url('...') format('woff2');
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('...') format('woff2');
+} 
+*/
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* THE FIX: Updated focus ring color to match the new theme */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+}
+
+/* 
+ *  =================================
+ *  K-POP UNIVERSE Global & Base Styles
+ *  =================================
+ */
+@layer base {
+  /*
+   *  THE FIX: Completely new CSS Variables for the K-POP UNIVERSE Theme
+   */
+  :root {
+    --color-primary: #FF85C1;      /* K-Pop Pink */
+    --color-background: #F0F8FF; /* AliceBlue - a very soft, near-white blue */
+    --color-text-dark: #2c5d87;  /* Cosmic Blue from logo */
+    --color-text-light: #FFFFFF;
+    --color-border: #dbeafe;      /* A light blue for borders */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* THE FIX: Switched to a light background and dark text */
+    @apply bg-background text-text-dark font-sans antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    /* We can update cursors later if you have new ones */
+    cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b239d7aeb290a31ac5_cursor-default%402x.svg") 2 0, auto;
+  }
+  
+  a, button {
+      cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b212e6b71494aa67ff_cursor-pointer%402x.svg") 12 0, pointer;
+  }
+
+  /* THE FIX: Changed selection background to K-Pop pink */
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    text-shadow: none;
+  }
+
+  ::-moz-selection {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    text-shadow: none;
+  }
+
+  /* Modern minimalist scrollbar - themed for light mode */
+  ::-webkit-scrollbar { @apply w-2; }
+  ::-webkit-scrollbar-track { @apply bg-blue-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-blue-300 rounded-full border-2 border-solid border-blue-100; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-blue-400; }
+
+  /* Improved focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-pink-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+    /* === Main Reusable Button Styles - Themed for K-Pop Universe === */
+    .btn {
+        @apply inline-flex items-center justify-center rounded-lg border border-transparent px-6 py-3 text-base font-semibold shadow-sm transition-all duration-300 focus-visible-ring;
+    }
+    
+    .btn-primary {
+        @apply btn bg-pink-400 text-white hover:bg-pink-500 hover:shadow-lg hover:shadow-pink-500/30 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-pink-400;
+    }
+    
+    .btn-secondary {
+        /* A button with a colored outline and light background */
+        @apply btn border-blue-200 bg-transparent text-blue-800 hover:border-blue-300 hover:text-blue-900 hover:bg-blue-50;
+    }
+
+    /* === Main Reusable Input Style - Themed for Light Mode === */
+    .input-styled {
+      @apply block w-full bg-white/50 border border-blue-200 rounded-lg px-4 py-3 text-text-dark placeholder-gray-500/70 transition-all duration-200 focus:ring-1 focus:ring-pink-500 focus:border-pink-500 focus:outline-none focus-visible-ring;
+    }
+
+    /* === Loading states for light mode === */
+    .loading-pulse {
+      @apply animate-pulse bg-blue-200;
+    }
+
+    /* === Card hover effects for light mode === */
+    .card-hover {
+      @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-200/50;
+    }
+}
+
+/* === Utility Classes === */
+.font-display-wide {
+  /* THE FIX: Changed display font to Poppins */
+  font-family: 'Poppins', Impact, sans-serif;
+}
+
+/* 
+===============================================
+  ABOUT PAGE "APPLE DOCK" COMPONENT STYLES
+  Re-themed for K-POP UNIVERSE's light aesthetic
+===============================================
+*/
+.about-page-wrapper {
+  min-height: 100vh;
+  /* THE FIX: Light background */
+  background-color: #f0f8ff; 
+  color: #2c5d87;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.about-page-wrapper .font-display-wide {
+    font-family: 'Poppins', Impact, sans-serif;
+}
+
+/* ... other styles from the original file for the dock animation ... */
+/* THE FIX: Re-themed dock component colors */
+.about-page-wrapper .nav-item {
+  width: 5em; display: flex; justify-content: center; align-items: center; position: relative;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: auto;
+}
+.about-page-wrapper .nav-item.hover { width: 8em; }
+.about-page-wrapper .nav-item.sibling-close { width: 7em; }
+.about-page-wrapper .nav-item.sibling-far { width: 6em; }
+.about-page-wrapper .nav-item__link { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; padding: 0.5em; z-index: 1; text-decoration: none; cursor: default;}
+.about-page-wrapper .icon-style { width: 80%; height: 80%; color: #a0aec0; /* A soft gray-blue */ transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.about-page-wrapper .nav-item:hover .icon-style { color: var(--color-primary); } /* Pink on hover */
+.about-page-wrapper .nav-item__tooltip {
+  position: absolute; top: 0; background-color: #2c5d87; /* Cosmic Blue background */ color: #EAEAEA;
+  border: 1px solid rgba(0,0,0,0.1); padding: 0.4em 0.6em; border-radius: 0.25em; font-size: 1em;
+  white-space: nowrap; font-weight: 500; opacity: 0; transform: translateY(-80%);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0; pointer-events: none;
+}
+.about-page-wrapper .nav-item:hover .nav-item__tooltip { opacity: 1; transform: translateY(-140%); }
+.nav-wrap, .nav-list { display: flex; justify-content: center; align-items: flex-end; } .nav-list{ list-style: none; padding: 0; margin: 0; font-size: 1.2vw; } .nav-wrap{ pointer-events: none;}
+
+
+@layer utilities {
+  .select-dark-options option {
+    /* THE FIX: Styles for select dropdown in a light theme */
+    background-color: #FFFFFF;
+    color: #2c5d87;
+  }
+}
+
+/* (Rest of responsive and reduced-motion styles are unchanged and still apply) */
+
+@media screen and (max-width: 767px) {
+  .about-page-wrapper .nav-list {
+    font-size: 1rem;
+    gap: 0.5rem;
+  }
+  .about-page-wrapper .nav-item,
+  .about-page-wrapper .nav-item.hover,
+  .about-page-wrapper .nav-item.sibling-close,
+  .about-page-wrapper .nav-item.sibling-far {
+    width: 4rem;
+    height: 4rem;
+  }
+  .about-page-wrapper .nav-item__tooltip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}

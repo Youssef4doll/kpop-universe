@@ -1,0 +1,54 @@
+/*
+  Main content styles for About Page
+  Component: AboutPage.tsx
+*/
+
+.about-content-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10rem 2rem;
+  position: relative;
+  overflow: hidden; /* Ensures parallax items don't bleed out */
+}
+
+.about-content-inner {
+  max-width: 60ch; /* Optimal width for readable text */
+  text-align: center;
+}
+
+.about-manifesto-h1 {
+  font-family: 'PP Neue Corp Wide', 'Impact', sans-serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  opacity: 0; /* Initially hidden for GSAP reveal */
+  margin-bottom: 2rem;
+}
+
+.about-manifesto-h2 {
+    font-family: 'PP Neue Corp Wide', 'Impact', sans-serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.about-manifesto-p {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: #a0a0a0; /* Slightly muted for contrast */
+  opacity: 0; /* Initially hidden for GSAP reveal */
+}
+
+/* --- GSAP SplitText Utility --- */
+/* A parent with overflow:hidden is required for the mask effect */
+.overflow-hidden {
+    overflow: hidden;
+    /* This ensures words wrap correctly if a headline is long */
+    display: inline-block; 
+}

@@ -1,0 +1,36 @@
+/*
+  NEW: VANGUARD "Ghostwriter" Animation Styles
+*/
+
+.ghostwriter-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  /* Ensure a minimum height for the text container */
+  min-height: 80px; 
+}
+
+/* Container for both the text and the blinking cursor */
+.ghostwriter-text {
+  /* Use the correct brand font for perfect aesthetic cohesion */
+  font-family: 'PP Neue Corp Wide', 'Impact', sans-serif;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 800;
+  color: #fff; /* Bright white text for high contrast */
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  line-height: 1;
+}
+
+.ghostwriter-cursor {
+  font-family: 'PP Neue Corp Wide', 'Impact', sans-serif;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  /* Use VANGUARD Red for the cursor */
+  color: #E53E3E;
+  margin-left: 0.1em;
+}
